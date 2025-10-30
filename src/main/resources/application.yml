@@ -1,0 +1,113 @@
+server:
+  port: 8083
+
+
+spring:
+  application:
+    name: network-optimization-service
+
+  spring:
+    datasource:
+      url: jdbc:postgresql://localhost:5432/optimizationdb
+      driver-class-name: org.postgresql.Driver
+      username: postgres
+      password: 2745
+
+    jpa:
+      hibernate:
+        ddl-auto: update   # or 'validate' / 'create-drop' depending on your preference
+      show-sql: true
+      properties:
+        hibernate:
+          dialect: org.hibernate.dialect.PostgreSQLDialect
+          format_sql: true
+
+
+  # Task execution for async operations
+  task:
+    execution:
+      pool:
+        core-size: 5
+        max-size: 20
+        queue-capacity: 100
+    scheduling:
+      pool:
+        size: 5
+
+# JWT Configuration
+jwt:
+  secret: military-secret-key-2024-ultra-secure-encryption-key
+  expiration: 3600000 # 1 hour
+
+# Network Optimization Configuration
+optimization:
+  retry:
+    max-attempts: 5
+    backoff-delay: 1000 # 1 second
+    max-delay: 30000 # 30 seconds
+  compression:
+    enabled: true
+    algorithm: gzip
+    threshold: 1024 # Compress if larger than 1KB
+  offline:
+    detection-interval: 30000 # 30 seconds
+    store-and-forward: true
+    max-storage-time: 3600000 # 1 hour
+  routing:
+    algorithm: DIJKSTRA
+    recalculation-interval: 60000 # 1 minute
+    max-hops: 10
+  performance:
+    metrics-collection-interval: 30000 # 30 seconds
+    analytics-retention-days: 90
+
+# Security Configuration
+security:
+  cors:
+    allowed-origins: "*"
+    allowed-methods: "GET,POST,PUT,DELETE,OPTIONS"
+    allowed-headers: "*"
+    allow-credentials: true
+
+# Logging
+logging:
+  level:
+    com.military.messaging: DEBUG
+    org.springframework.security: DEBUG
+    org.springframework.web: INFO
+    org.springframework.scheduling: DEBUG
+
+# Management endpoints
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+  metrics:
+    export:
+      prometheus:
+        enabled: true
+
+# Custom application properties
+app:
+  optimization:
+    # Message delivery settings
+    delivery:
+      max-concurrent-deliveries: 100
+      timeout-seconds: 30
+      batch-size: 50
+
+    # Network monitoring settings
+    network:
+      health-check-interval: 15000 # 15 seconds
+      node-timeout: 10000 # 10 seconds
+      max-retry-nodes: 5
+
+    # Storage settings
+    storage:
+      max-offline-messages: 10000
+      cleanup-interval: 300000 # 5 minutes
+      compression-level: 6
